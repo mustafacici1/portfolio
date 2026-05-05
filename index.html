@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafa Cici - Game & Mobile Developer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22serif%22 fill=%22%23121212%22>C</text></svg>">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#F5F2EB', /* Washi paper warm off-white */
+                        ink: '#121212', /* Sumi ink black */
+                        vermillion: '#C83A3A', /* Hanko stamp red */
+                        faded: '#8A857A' /* Faded text for secondary details */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        mono: ['"Space Mono"', 'monospace']
+                    },
+                    spacing: {
+                        'section': '15vh',
+                        'half-section': '7.5vh'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background text-ink font-serif antialiased min-h-screen relative overflow-x-hidden">
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-follower"></div>
+
+    <!-- Background Watermark -->
+    <div class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-[-1] opacity-[0.02] select-none text-[50vw] md:text-[60vh] font-serif leading-none">
+        無
+    </div>
+    
+    <!-- Grain Overlay -->
+    <div class="grain-overlay pointer-events-none fixed inset-0 z-50 opacity-20"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-40 px-6 md:px-8 py-6 flex justify-between items-center mix-blend-difference text-background">
+        <div class="text-lg md:text-xl font-medium tracking-widest uppercase">Mustafa Cici</div>
+        <nav class="hidden md:flex gap-12 text-sm font-mono tracking-widest uppercase">
+            <a href="#works" class="nav-link hover:text-vermillion transition-colors duration-500">Works</a>
+            <a href="#philosophy" class="nav-link hover:text-vermillion transition-colors duration-500">Philosophy</a>
+            <a href="#stack" class="nav-link hover:text-vermillion transition-colors duration-500">Stack</a>
+            <a href="#contact" class="nav-link hover:text-vermillion transition-colors duration-500">Contact</a>
+        </nav>
+        <button id="mobile-menu-btn" class="md:hidden relative z-50">
+            <span id="mobile-menu-icon" class="material-symbols-outlined font-light transition-transform duration-300">menu</span>
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-background/95 backdrop-blur-sm flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <nav class="flex flex-col gap-12 text-center text-xl font-mono tracking-widest uppercase">
+            <a href="#works" class="mobile-link text-ink hover:text-vermillion transition-colors duration-300">Works</a>
+            <a href="#philosophy" class="mobile-link text-ink hover:text-vermillion transition-colors duration-300">Philosophy</a>
+            <a href="#stack" class="mobile-link text-ink hover:text-vermillion transition-colors duration-300">Stack</a>
+            <a href="#contact" class="mobile-link text-ink hover:text-vermillion transition-colors duration-300">Contact</a>
+        </nav>
+    </div>
+
+    <main class="w-full max-w-7xl mx-auto px-6 sm:px-12 md:px-24">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center relative pt-20 fade-in-section">
+            <div class="w-full flex justify-end mb-12 lg:mb-24">
+                <p class="font-mono text-xs uppercase tracking-[0.3em] text-faded writing-vertical transform rotate-180 flex items-center gap-4">
+                    <span class="w-px h-12 bg-faded"></span>
+                    Computer Engineer '26
+                </p>
+            </div>
+            
+            <div class="relative z-10 w-full lg:w-4/5 mx-auto">
+                <h1 class="text-[12vw] sm:text-7xl md:text-8xl lg:text-9xl font-extralight tracking-tighter leading-none mb-10 md:mb-12 title-reveal uppercase break-words w-full">
+                    MUSTAFA CİCİ
+                </h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16 md:mt-32">
+                    <div class="md:col-start-2">
+                        <h2 class="font-mono text-sm uppercase tracking-[0.2em] mb-6 flex items-center gap-4">
+                            <span class="w-8 h-px bg-vermillion block"></span>
+                            Flutter & Unity Developer
+                        </h2>
+                        <p class="text-xl md:text-2xl leading-relaxed font-light text-ink/80 max-w-md">
+                            Computer Engineering student specializing in Firebase-based applications, real-time systems, and AI-powered product design.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="py-section fade-in-section relative">
+            <div class="absolute left-0 top-0 w-px h-full bg-ink/10 hidden md:block"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 lg:mb-40 pl-0 md:pl-12">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-light tracking-tight flex items-center gap-4 md:gap-6">
+                    <span class="w-2 h-2 md:w-3 md:h-3 bg-vermillion rounded-full"></span>
+                    Selected Works
+                </h2>
+                <p class="font-mono text-[10px] md:text-xs uppercase tracking-widest text-faded mt-6 md:mt-0 ml-6 md:ml-0">01 — 05</p>
+            </div>
+
+            <div class="space-y-40 lg:space-y-64">
+                <!-- Work 1 -->
+                <article class="work-card group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 relative overflow-hidden bg-ink/5 aspect-[4/3]">
+                        <div class="w-full h-full bg-gray-300 flex items-center justify-center grayscale group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.2,1,0.2,1)]" style="background-image: url('https://placehold.co/800x600/e2e2e2/1a1a1a?text=Sahaday%C4%B1z'); background-size: cover; background-position: center;"></div>
+                    </div>
+                    <div class="lg:col-span-4 lg:col-start-9 flex flex-col justify-center">
+                        <div class="border-t border-ink/20 pt-6 mb-8">
+                            <h3 class="text-3xl font-light group-hover:text-vermillion transition-colors duration-500 mb-2">Sahadayız</h3>
+                            <p class="font-mono text-xs text-faded tracking-wider uppercase">Flutter / Firebase / AI</p>
+                        </div>
+                        <p class="text-ink/70 leading-relaxed mb-8">
+                            A social sports platform enabling users to organize and join amateur football matches. Includes tournament modules, real-time chat, an admin panel, and an integrated AI assistant.
+                        </p>
+                        <a href="https://github.com/mustafacici1/sahadayiz" target="_blank" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest group-hover:text-vermillion transition-colors w-max">
+                            View on GitHub <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-2">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Work 2 -->
+                <article class="work-card group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 lg:col-start-6 lg:order-2 relative overflow-hidden bg-ink/5 aspect-[3/4] md:aspect-[4/3] lg:aspect-auto lg:h-[80vh]">
+                        <div class="w-full h-full bg-gray-300 flex items-center justify-center grayscale group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.2,1,0.2,1)]" style="background-image: url('https://placehold.co/600x800/e2e2e2/1a1a1a?text=CiciAI'); background-size: cover; background-position: center;"></div>
+                    </div>
+                    <div class="lg:col-span-4 lg:col-start-1 lg:order-1 flex flex-col justify-center text-left lg:text-right">
+                        <div class="border-t border-ink/20 pt-6 mb-8">
+                            <h3 class="text-3xl font-light group-hover:text-vermillion transition-colors duration-500 mb-2">Mustafa Cici AI</h3>
+                            <p class="font-mono text-xs text-faded tracking-wider uppercase">Python / Streamlit / RAG</p>
+                        </div>
+                        <p class="text-ink/70 leading-relaxed mb-8">
+                            A bilingual (TR/EN) interactive CV system built on a custom Retrieval-Augmented Generation (RAG) architecture. Features document embedding for deep contextual responses.
+                        </p>
+                        <a href="https://ciciai.streamlit.app" target="_blank" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest group-hover:text-vermillion transition-colors w-max lg:self-end flex-row-reverse">
+                            <span class="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-2">arrow_left_alt</span> Live Demo
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Work 3 -->
+                <article class="work-card group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 relative overflow-hidden bg-ink/5 aspect-[4/3]">
+                        <div class="w-full h-full bg-gray-300 flex items-center justify-center grayscale group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.2,1,0.2,1)]" style="background-image: url('https://placehold.co/800x600/e2e2e2/1a1a1a?text=Moment'); background-size: cover; background-position: center;"></div>
+                    </div>
+                    <div class="lg:col-span-4 lg:col-start-9 flex flex-col justify-center">
+                        <div class="border-t border-ink/20 pt-6 mb-8">
+                            <h3 class="text-3xl font-light group-hover:text-vermillion transition-colors duration-500 mb-2">Moment</h3>
+                            <p class="font-mono text-xs text-faded tracking-wider uppercase">Flutter / Firebase</p>
+                        </div>
+                        <p class="text-ink/70 leading-relaxed mb-8">
+                            A mobile app for activity logging and real-time social interaction. Emphasizes modern UI and integrates Firestore for robust statistical tracking and real-time messaging.
+                        </p>
+                        <a href="https://github.com/mustafacici1/Moment" target="_blank" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest group-hover:text-vermillion transition-colors w-max">
+                            View on GitHub <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-2">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Work 4 -->
+                <article class="work-card group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 lg:col-start-6 lg:order-2 relative overflow-hidden bg-ink/5 aspect-[3/4] md:aspect-[4/3] lg:aspect-auto lg:h-[80vh]">
+                        <div class="w-full h-full bg-gray-300 flex items-center justify-center grayscale group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.2,1,0.2,1)]" style="background-image: url('https://placehold.co/600x800/e2e2e2/1a1a1a?text=StuntRacer'); background-size: cover; background-position: center;"></div>
+                    </div>
+                    <div class="lg:col-span-4 lg:col-start-1 lg:order-1 flex flex-col justify-center text-left lg:text-right">
+                        <div class="border-t border-ink/20 pt-6 mb-8">
+                            <h3 class="text-3xl font-light group-hover:text-vermillion transition-colors duration-500 mb-2">StuntRacer WebGPU</h3>
+                            <p class="font-mono text-xs text-faded tracking-wider uppercase">WebGPU / JS</p>
+                        </div>
+                        <p class="text-ink/70 leading-relaxed mb-8">
+                            A browser-based racing prototype utilizing modern WebGPU technology to push the boundaries of real-time rendering performance and web-native interactive gameplay.
+                        </p>
+                        <a href="https://mustafacici1.itch.io/stuntracerwebgpu" target="_blank" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest group-hover:text-vermillion transition-colors w-max lg:self-end flex-row-reverse">
+                            <span class="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-2">arrow_left_alt</span> Play Prototype
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Work 5 -->
+                <article class="work-card group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 relative overflow-hidden bg-ink/5 aspect-[4/3]">
+                        <div class="w-full h-full bg-gray-300 flex items-center justify-center grayscale group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.2,1,0.2,1)]" style="background-image: url('https://placehold.co/800x600/e2e2e2/1a1a1a?text=AirMax'); background-size: cover; background-position: center;"></div>
+                    </div>
+                    <div class="lg:col-span-4 lg:col-start-9 flex flex-col justify-center">
+                        <div class="border-t border-ink/20 pt-6 mb-8">
+                            <h3 class="text-3xl font-light group-hover:text-vermillion transition-colors duration-500 mb-2">AirMax</h3>
+                            <p class="font-mono text-xs text-faded tracking-wider uppercase">HTML / CSS / JS</p>
+                        </div>
+                        <p class="text-ink/70 leading-relaxed mb-8">
+                            A deployed corporate HVAC company website focused strictly on responsive design, modern UI architecture, and SEO performance optimization.
+                        </p>
+                        <a href="https://airmaxtr.com" target="_blank" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest group-hover:text-vermillion transition-colors w-max">
+                            Visit Site <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-2">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section id="philosophy" class="py-section fade-in-section flex justify-center items-center min-h-[70vh]">
+            <div class="max-w-4xl text-center relative px-8 py-20">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-16 bg-ink/30"></div>
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-16 bg-ink/30"></div>
+                <h2 class="sr-only">Philosophy</h2>
+                <p class="text-2xl md:text-4xl leading-relaxed md:leading-[1.8] font-light text-ink/90">
+                    "I build tools that bridge the gap between complex systems and human experience. Whether rendering pixels or architecting real-time databases, every line of code is a deliberate choice."
+                </p>
+            </div>
+        </section>
+
+        <!-- Stack Section -->
+        <section id="stack" class="py-half-section fade-in-section mb-section">
+            <div class="border-t border-ink/20 pt-12">
+                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-faded mb-16 flex items-center gap-4">
+                    <span class="w-2 h-2 bg-vermillion block"></span>
+                    Technical Arsenal
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-16">
+                    <div class="stack-item group">
+                        <div class="border-b border-ink/20 pb-4 mb-4 flex justify-between items-end">
+                            <h3 class="text-2xl font-light group-hover:text-vermillion transition-colors duration-300">Languages</h3>
+                            <span class="font-mono text-xs text-faded">01</span>
+                        </div>
+                        <p class="font-mono text-xs text-ink/60 leading-loose">Dart / C# / Python / JavaScript</p>
+                    </div>
+                    <div class="stack-item group">
+                        <div class="border-b border-ink/20 pb-4 mb-4 flex justify-between items-end">
+                            <h3 class="text-2xl font-light group-hover:text-vermillion transition-colors duration-300">Frameworks</h3>
+                            <span class="font-mono text-xs text-faded">02</span>
+                        </div>
+                        <p class="font-mono text-xs text-ink/60 leading-loose">Flutter / Unity / Streamlit</p>
+                    </div>
+                    <div class="stack-item group">
+                        <div class="border-b border-ink/20 pb-4 mb-4 flex justify-between items-end">
+                            <h3 class="text-2xl font-light group-hover:text-vermillion transition-colors duration-300">Backend</h3>
+                            <span class="font-mono text-xs text-faded">03</span>
+                        </div>
+                        <p class="font-mono text-xs text-ink/60 leading-loose">Firebase / NoSQL / REST APIs</p>
+                    </div>
+                    <div class="stack-item group">
+                        <div class="border-b border-ink/20 pb-4 mb-4 flex justify-between items-end">
+                            <h3 class="text-2xl font-light group-hover:text-vermillion transition-colors duration-300">Concepts</h3>
+                            <span class="font-mono text-xs text-faded">04</span>
+                        </div>
+                        <p class="font-mono text-xs text-ink/60 leading-loose">Real-Time Systems / State Management</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="w-full border-t border-ink/10 pt-16 pb-8 px-6 md:px-12 fade-in-section">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+            <div>
+                <h2 class="text-[7vw] sm:text-4xl md:text-5xl font-light tracking-tighter mb-8 hover:text-vermillion transition-colors duration-500 w-max max-w-full overflow-hidden text-ellipsis">
+                    <a href="mailto:mustafa.cici12@hotmail.com">mustafa.cici12@hotmail.com</a>
+                </h2>
+                <div class="flex flex-wrap gap-8 font-mono text-xs uppercase tracking-[0.2em]">
+                    <a href="https://github.com/mustafacici1" target="_blank" class="text-faded hover:text-vermillion transition-colors duration-300 relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-px after:bg-vermillion hover:after:w-full after:transition-all after:duration-300">Github</a>
+                    <a href="https://www.linkedin.com/in/mustafa-cici-a8460b279/" target="_blank" class="text-faded hover:text-vermillion transition-colors duration-300 relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-px after:bg-vermillion hover:after:w-full after:transition-all after:duration-300">LinkedIn</a>
+                </div>
+            </div>
+            
+            <div class="text-left md:text-right mt-12 md:mt-0">
+                <div class="w-3 h-3 bg-vermillion rounded-full inline-block mb-6 md:ml-auto"></div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-faded leading-relaxed">
+                    © 2026 MUSTAFA CİCİ.<br>MADE IN ESKİŞEHİR.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
